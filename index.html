@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Institute of Quran Learning Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-dark: #0a3d22;
+  --green-mid: #145a32;
+  --green-light: #1e8449;
+  --gold: #c9a84c;
+  --gold-light: #f0c040;
+  --cream: #fdf8f0;
+  --white: #ffffff;
+  --text-dark: #1a1a1a;
+  --text-muted: #6b7280;
+  --shadow: 0 8px 32px rgba(10,61,34,0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 100;
+  background: rgba(10,61,34,0.97);
+  backdrop-filter: blur(10px);
+  padding: 16px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+.nav-links { display: flex; gap: 30px; list-style: none; }
+.nav-links a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  background: var(--gold);
+  color: var(--green-dark) !important;
+  padding: 8px 20px;
+  border-radius: 4px;
+  font-weight: 500 !important;
+}
+
+/* HERO */
+header {
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--green-dark) 0%, var(--green-mid) 60%, #1a6b3a 100%);
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 120px 20px 80px;
+  position: relative;
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(201,168,76,0.2);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  animation: fadeUp 0.6s ease forwards;
+}
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 60px);
+  color: white;
+  line-height: 1.2;
+  max-width: 750px;
+  margin: 0 auto 20px;
+  animation: fadeUp 0.8s ease forwards;
+}
+header h1 span { color: var(--gold); }
+header p {
+  color: rgba(255,255,255,0.75);
+  font-size: 18px;
+  max-width: 500px;
+  margin: 0 auto 40px;
+  animation: fadeUp 1s ease forwards;
+}
+.hero-btns {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp 1.2s ease forwards;
+}
+.btn-primary {
+  padding: 14px 32px;
+  background: var(--gold);
+  color: var(--green-dark);
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.4); }
+.btn-outline {
+  padding: 14px 32px;
+  background: transparent;
+  color: white;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-outline:hover { border-color: white; background: rgba(255,255,255,0.08); }
+
+.hero-stats {
+  display: flex; gap: 50px; justify-content: center; flex-wrap: wrap;
+  margin-top: 70px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  animation: fadeUp 1.4s ease forwards;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  color: var(--gold);
+  font-weight: 800;
+}
+.stat-label { color: rgba(255,255,255,0.6); font-size: 13px; margin-top: 4px; }
+
+/* SECTIONS */
+section { padding: 90px 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.section-label {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--green-light);
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 44px);
+  color: var(--green-dark);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.section-sub {
+  color: var(--text-muted);
+  font-size: 16px;
+  max-width: 520px;
+  line-height: 1.7;
+}
+.text-center { text-align: center; }
+.text-center .section-sub { margin: 0 auto; }
+
+/* ABOUT */
+#about { background: white; }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  margin-top: 50px;
+}
+.about-visual {
+  background: linear-gradient(135deg, var(--green-dark), var(--green-light));
+  border-radius: 16px;
+  height: 380px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.about-visual::before {
+  content: '☪';
+  font-size: 180px;
+  color: rgba(255,255,255,0.08);
+  position: absolute;
+}
+.about-visual-text {
+  text-align: center;
+  color: white;
+  position: relative;
+  z-index: 1;
+}
+.about-visual-text h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  color: var(--gold);
+}
+.about-visual-text p { color: rgba(255,255,255,0.75); margin-top: 8px; font-size: 15px; }
+.features { display: flex; flex-direction: column; gap: 20px; margin-top: 30px; }
+.feature { display: flex; gap: 16px; align-items: flex-start; }
+.feature-icon {
+  width: 44px; height: 44px; min-width: 44px;
+  background: rgba(20,90,50,0.1);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.feature-text h4 { font-size: 15px; font-weight: 600; color: var(--green-dark); }
+.feature-text p { font-size: 14px; color: var(--text-muted); margin-top: 3px; line-height: 1.5; }
+
+/* COURSES */
+#courses { background: var(--cream); }
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin-top: 50px;
+}
+.course-card {
+  background: white;
+  border-radius: 14px;
+  padding: 32px 24px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s, box-shadow 0.25s;
+  border-top: 4px solid var(--green-light);
+  cursor: pointer;
+}
+.course-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(10,61,34,0.15); }
+.course-icon { font-size: 36px; margin-bottom: 16px; }
+.course-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--green-dark);
+  margin-bottom: 10px;
+}
+.course-card p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+.course-tag {
+  display: inline-block;
+  margin-top: 16px;
+  background: rgba(20,90,50,0.08);
+  color: var(--green-light);
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+/* TEACHERS */
+#teachers { background: white; }
+.teachers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+  margin-top: 50px;
+}
+.teacher-card {
+  background: var(--cream);
+  border-radius: 14px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: transform 0.25s;
+}
+.teacher-card:hover { transform: translateY(-4px); }
+.teacher-avatar {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 16px;
+  border: 3px solid var(--gold);
+}
+.teacher-card h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--green-dark); }
+.teacher-card .exp { color: var(--gold); font-size: 13px; font-weight: 500; margin: 6px 0; }
+.teacher-card p { font-size: 14px; color: var(--text-muted); }
+
+/* TESTIMONIALS */
+#testimonials { background: linear-gradient(135deg, var(--green-dark), var(--green-mid)); padding: 90px 20px; }
+#testimonials .section-title { color: white; }
+#testimonials .section-label { color: var(--gold); }
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 50px;
+}
+.testimonial-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 14px;
+  padding: 28px;
+  backdrop-filter: blur(10px);
+}
+.stars { color: var(--gold); font-size: 18px; margin-bottom: 14px; }
+.testimonial-card p { color: rgba(255,255,255,0.85); font-size: 15px; line-height: 1.7; font-style: italic; }
+.testimonial-author { margin-top: 18px; display: flex; align-items: center; gap: 12px; }
+.author-avatar {
+  width: 42px; height: 42px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  color: var(--green-dark);
+  font-weight: 700;
+}
+.author-info h4 { color: white; font-size: 14px; font-weight: 600; }
+.author-info p { color: rgba(255,255,255,0.5); font-size: 12px; }
+
+/* ENROLL FORM */
+#enroll { background: var(--cream); }
+.form-wrapper {
+  max-width: 600px;
+  margin: 50px auto 0;
+  background: white;
+  border-radius: 20px;
+  padding: 50px 40px;
+  box-shadow: var(--shadow);
+}
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--green-dark);
+  margin-bottom: 8px;
+  letter-spacing: 0.3px;
+}
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: var(--text-dark);
+  transition: border-color 0.2s;
+  outline: none;
+  background: white;
+}
+.form-group input:focus,
+.form-group select:focus { border-color: var(--green-light); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-submit {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+  margin-top: 8px;
+  font-family: 'DM Sans', sans-serif;
+}
+.form-submit:hover { opacity: 0.92; transform: translateY(-1px); }
+
+/* CONTACT */
+#contact { background: white; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin-top: 50px;
+}
+.contact-card {
+  background: var(--cream);
+  border-radius: 14px;
+  padding: 28px 24px;
+  text-align: center;
+  border-bottom: 3px solid var(--gold);
+}
+.contact-card .icon { font-size: 32px; margin-bottom: 12px; }
+.contact-card h4 { font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+.contact-card p { font-size: 16px; font-weight: 500; color: var(--green-dark); margin-top: 6px; }
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 40px;
+  padding: 14px 30px;
+  background: #25D366;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.whatsapp-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.35); }
+
+/* FOOTER */
+footer {
+  background: var(--green-dark);
+  color: rgba(255,255,255,0.7);
+  padding: 40px 20px;
+  text-align: center;
+}
+footer .logo {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+footer p { font-size: 14px; }
+footer a { color: var(--gold); text-decoration: none; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav { padding: 14px 20px; }
+  .nav-links { display: none; }
+  .about-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .form-wrapper { padding: 30px 20px; }
+  .hero-stats { gap: 30px; }
+}
+
+.social-links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+.social-btn { padding: 9px 20px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 500; transition: transform 0.2s, opacity 0.2s; }
+.social-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+.facebook { background: #1877f2; color: white; }
+.instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: white; }
+.social-btn.whatsapp { background: #25D366; color: white; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">☪ IQL Online</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#teachers">Teachers</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#enroll" class="nav-cta">Enroll Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header>
+  <div>
+    <div class="hero-badge">🌍 Worldwide Online Classes</div>
+    <h1>Learn Quran Online with <span>Certified Teachers</span></h1>
+    <p>Join thousands of students from around the world. Professional Quran learning for kids and adults.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('enroll').scrollIntoView({behavior:'smooth'})">Enroll Now — Free Trial</button>
+      <a href="#courses" class="btn-outline">View Courses</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Students Enrolled</div></div>
+      <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Expert Teachers</div></div>
+      <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Countries Served</div></div>
+      <div class="stat"><div class="stat-num">5★</div><div class="stat-label">Rated by Parents</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-visual-text">
+          <h3>Est. 2020</h3>
+          <p>Serving students worldwide</p>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">Who We Are</div>
+        <h2 class="section-title">Your Trusted Online Quran Institute</h2>
+        <p class="section-sub">We provide high-quality Quran education through live one-on-one sessions with certified and experienced teachers — from anywhere in the world.</p>
+        <div class="features">
+          <div class="feature">
+            <div class="feature-icon">🎓</div>
+            <div class="feature-text">
+              <h4>Certified Teachers</h4>
+              <p>All our teachers are hafiz and certified with ijazah in Quran recitation and Tajweed.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">📅</div>
+            <div class="feature-text">
+              <h4>Flexible Scheduling</h4>
+              <p>Choose your own class time. Morning, evening or weekend — we work around your schedule.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🆓</div>
+            <div class="feature-text">
+              <h4>Free Trial Class</h4>
+              <p>Try a free class before enrolling. No commitment, no payment required.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Our Courses</h2>
+      <p class="section-sub">Structured programs for all ages and levels — from complete beginners to advanced students.</p>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card">
+        <div class="course-icon">📖</div>
+        <h3>Noorani Qaida</h3>
+        <p>Perfect for beginners and children. Learn Arabic alphabet and basic pronunciation from scratch.</p>
+        <span class="course-tag">Beginner</span>
+      </div>
+      <div class="course-card">
+        <div class="course-icon">🎙️</div>
+        <h3>Quran with Tajweed</h3>
+        <p>Learn correct Quran recitation with proper Tajweed rules from qualified teachers.</p>
+        <span class="course-tag">Intermediate</span>
+      </div>
+      <div class="course-card">
+        <div class="course-icon">🧠</div>
+        <h3>Hifz Program</h3>
+        <p>Complete Quran memorization program with structured revision and regular testing.</p>
+        <span class="course-tag">Advanced</span>
+      </div>
+      <div class="course-card">
+        <div class="course-icon">🕌</div>
+        <h3>Islamic Studies</h3>
+        <p>Learn about Islamic history, Fiqh, duas, and fundamentals of the Muslim faith.</p>
+        <span class="course-tag">All Levels</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHERS -->
+<section id="teachers">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label">Our Educators</div>
+      <h2 class="section-title">Meet Our Teachers</h2>
+      <p class="section-sub">Experienced, certified, and passionate about teaching Quran to students worldwide.</p>
+    </div>
+    <div class="teachers-grid">
+      <div class="teacher-card">
+        <div class="teacher-avatar">👩</div>
+        <h3>Hafiza Maria Ehsan</h3>
+        <div class="exp">⭐ 5 Years Experience</div>
+        <p>Specialist in Tajweed and Quran recitation. Certified Hafiza with ijazah.</p>
+      </div>
+      <div class="teacher-card">
+        <div class="teacher-avatar">👩</div>
+        <h3>Qaria Mamoona</h3>
+        <div class="exp">⭐ 7 Years Experience</div>
+        <p>Expert in teaching children. Certified in Hifz and Noorani Qaida methodology.</p>
+      </div>
+      <div class="teacher-card">
+        <div class="teacher-avatar">👨</div>
+        <h3>Hafiz Adeel Ashraf</h3>
+        <div class="exp">⭐ 6 Years Experience</div>
+        <p>Specialist in Islamic Studies and adult Quran learning. Patient and encouraging.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label">What Parents Say</div>
+      <h2 class="section-title">Student Reviews</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"My children have improved so much in just 3 months. The teachers are patient and very professional. Highly recommend!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">S</div>
+          <div class="author-info"><h4>Sarah M.</h4><p>Parent — United Kingdom</p></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Excellent institute! My son started from zero and is now reading Quran beautifully. The scheduling is so flexible."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">A</div>
+          <div class="author-info"><h4>Ahmed K.</h4><p>Parent — Canada</p></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Very professional and dedicated teachers. My daughter loves her classes and looks forward to every session."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">F</div>
+          <div class="author-info"><h4>Fatima R.</h4><p>Parent — Australia</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENROLL FORM -->
+<section id="enroll">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-label">Get Started</div>
+      <h2 class="section-title">Enroll Today — Free Trial</h2>
+      <p class="section-sub">Fill in your details and we'll contact you to schedule your free trial class.</p>
+    </div>
+    <div class="form-wrapper">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>WhatsApp Number</label>
+          <input type="text" placeholder="+44 XXXX XXXXXX">
+        </div>
+        <div class="form-group">
+          <label>Country</label>
+          <input type="text" placeholder="Your country">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Select Course</label>
+        <select>
+          <option value="">Choose a course...</option>
+          <option>Noorani Qaida (Beginner)</option>
+          <option>Quran with Tajweed</option>
+          <option>Hifz Program</option>
+          <option>Islamic Studies</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Student Age</label>
+        <select>
+          <option value="">Select age group...</option>
+          <option>4 - 8 years</option>
+          <option>9 - 14 years</option>
+          <option>15 - 18 years</option>
+          <option>Adult (18+)</option>
+        </select>
+      </div>
+      <button class="form-submit">📩 Request Free Trial Class</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container text-center">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-sub">We're here to answer your questions. Reach out anytime!</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="icon">💬</div>
+        <h4>WhatsApp</h4>
+        <p>+44 7908 835656</p>
+      </div>
+      <div class="contact-card">
+        <div class="icon">📧</div>
+        <h4>Email</h4>
+        <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="660f080009260f170a09080a0f08034805090b">[email&#160;protected]</a></p>
+      </div>
+      <div class="contact-card">
+        <div class="icon">🕐</div>
+        <h4>Available</h4>
+        <p>7 Days a Week</p>
+      </div>
+    </div>
+    <a href="https://wa.me/447908835656" class="whatsapp-btn" target="_blank">
+      💬 Chat on WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">☪ The Institute of Quran Learning Online</div>
+  <div class="social-links">
+    <a href="https://www.facebook.com/share/1B3C7Y2Mm5/" target="_blank" class="social-btn facebook">📘 Facebook</a>
+    <a href="https://www.instagram.com/reel/DWbicJ5jLa6/?igsh=MWU0NTl5bDd4bnowbw==" target="_blank" class="social-btn instagram">📸 Instagram</a>
+    <a href="https://wa.me/447908835656" target="_blank" class="social-btn whatsapp">💬 WhatsApp</a>
+  </div>
+  <p style="margin-top:16px;">© 2026 IQL Online. All rights reserved. | <a href="#enroll">Enroll Now</a></p>
+</footer>
+</body>
+</html>
